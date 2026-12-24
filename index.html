@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24170f">
+  <meta name="description" content="金色復古風班級幸運抽獎機，學生自選號碼、抽出六款聖誕積木禮物。">
+  <title>Golden Lucky Draw｜班級幸運抽獎機</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">GOLDEN LUCKY MACHINE</p>
+          <h1>班級幸運抽獎機</h1>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="live-pill"><span class="live-dot"></span> 抽獎進行中</div>
+        <div class="top-counter"><span id="topRemaining">26</span><small>份禮物待抽</small></div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="left-column" aria-label="抽獎操作區">
+        <section class="winner-display gold-frame" aria-live="polite">
+          <div class="display-glow"></div>
+          <div class="display-topline"><span>✦ THE LUCKY WINNER ✦</span><span id="roundLabel">READY</span></div>
+          <div class="winner-content" id="winnerContent">
+            <div class="winner-seal"><span class="seal-caption">LUCKY</span><strong id="winnerStudentNo">?</strong><span class="seal-bottom">NUMBER</span></div>
+            <p class="winner-placeholder">等待幸運同學登場</p>
+            <p class="winner-hint">先選擇自己的學生號碼，再抽出專屬禮物！</p>
+          </div>
+          <div class="display-bottomline"><span>GOOD LUCK · HAVE FUN</span><span>★</span></div>
+        </section>
+
+        <section class="control-panel gold-frame">
+          <div class="control-heading">
+            <div>
+              <p class="eyebrow">YOUR TURN</p>
+              <h2>選擇學生號碼</h2>
+            </div>
+            <div class="selection-chip">已選 <b id="selectedNumber">—</b> 號</div>
+          </div>
+          <label class="name-label" for="studentName">得獎學生姓名 <span>選填，方便語音播報</span></label>
+          <input id="studentName" class="name-input" type="text" maxlength="24" autocomplete="off" placeholder="請輸入姓名，例如：王小明">
+          <div class="number-grid" id="numberGrid" aria-label="學生號碼 1 到 26"></div>
+          <div class="draw-row">
+            <div class="ticket-note"><span class="ticket-mini">▤</span><span><b>抽獎券</b><small>選好號碼後，按下抽獎券</small></span></div>
+            <button id="drawButton" class="draw-button" disabled>
+              <span class="ticket-icon" aria-hidden="true">🎟</span>
+              <span><b>抽出我的禮物</b><small>DRAW MY PRIZE</small></span>
+              <span class="button-arrow">➜</span>
+            </button>
+          </div>
+          <div class="control-footnote"><span>●</span> 每位同學只能抽獎一次，已抽號碼會自動鎖定。</div>
+        </section>
+      </section>
+
+      <aside class="right-column" aria-label="抽獎紀錄與獎品資訊">
+        <section class="side-panel history-panel">
+          <div class="side-title"><div><p class="eyebrow">WINNER BOARD</p><h2>中獎紀錄</h2></div><span class="title-icon">▤</span></div>
+          <div class="history-list" id="historyList"><div class="empty-history">尚未有人中獎<br><small>第一位幸運兒即將出現！</small></div></div>
+          <div class="history-footer"><span>最新紀錄顯示於最上方</span><b id="winnerCount">0 / 26</b></div>
+        </section>
+
+        <section class="side-panel inventory-panel">
+          <div class="side-title compact"><div><p class="eyebrow">PRIZE INVENTORY</p><h2>剩餘禮物數</h2></div><span class="inventory-total"><b id="remainingTotal">26</b><small> / 26</small></span></div>
+          <div class="stock-grid" id="stockGrid"></div>
+        </section>
+
+        <section class="side-panel gifts-panel">
+          <div class="side-title compact"><div><p class="eyebrow">CHRISTMAS COLLECTION</p><h2>幸運禮物展示</h2></div><span class="gift-star">✧</span></div>
+          <p class="gift-instruction" id="giftInstruction">抽中哪一號，哪一份禮物就會閃耀！</p>
+          <div class="gift-grid" id="giftGrid"></div>
+          <div class="gift-legend"><span><i class="legend-dot winner-dot"></i>本次抽中</span><span><i class="legend-dot dim-dot"></i>其他禮物</span></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer-bar">
+      <div class="sound-controls">
+        <button class="utility-button" id="soundToggle" type="button" aria-pressed="true">🔊 音效開啟</button>
+        <button class="utility-button" id="voiceTest" type="button">🎙 試聽播報</button>
+        <label class="voice-picker"><span>語音</span><select id="voiceSelect" aria-label="選擇中文播報語音"><option value="">系統預設中文女聲</option></select></label>
+      </div>
+      <div class="admin-controls">
+        <button class="utility-button subtle" id="undoButton" type="button" disabled>↶ 撤銷上一筆</button>
+        <button class="utility-button subtle" id="resetButton" type="button">↻ 全部重置</button>
+      </div>
+    </footer>
+    <p class="save-note"><span>✓</span> 抽獎紀錄會自動保存在目前瀏覽器；換電腦或清除瀏覽資料不會同步。</p>
+  </div>
+
+  <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true">
+    <div class="confetti-layer" id="confettiLayer"></div>
+    <div class="celebration-card">
+      <div class="celebration-crown">♛</div>
+      <p class="eyebrow">CONGRATULATIONS</p>
+      <h2>恭喜中獎！</h2>
+      <p class="celebration-name" id="celebrationName">幸運同學</p>
+      <div class="celebration-prize" id="celebrationPrize">獲得 1 號禮物</div>
+      <button id="closeCelebration" type="button" class="celebration-close">太棒了！</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
