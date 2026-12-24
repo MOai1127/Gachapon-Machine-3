@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#24170f">
   <meta name="description" content="金色復古風班級幸運抽獎機，學生自選號碼、抽出六款聖誕積木禮物。">
   <title>Golden Lucky Draw｜班級幸運抽獎機</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="page-shell">
@@ -31,8 +31,8 @@
           <div class="display-topline"><span>✦ THE LUCKY WINNER ✦</span><span id="roundLabel">READY</span></div>
           <div class="winner-content" id="winnerContent">
             <div class="winner-seal"><span class="seal-caption">LUCKY</span><strong id="winnerStudentNo">?</strong><span class="seal-bottom">NUMBER</span></div>
-            <p class="winner-placeholder">等待幸運同學登場</p>
-            <p class="winner-hint">先選擇自己的學生號碼，再抽出專屬禮物！</p>
+            <p class="winner-placeholder">等待抽獎開始</p>
+            <p class="winner-hint">選擇學生號碼，按下抽獎券抽出禮物！</p>
           </div>
           <div class="display-bottomline"><span>GOOD LUCK · HAVE FUN</span><span>★</span></div>
         </section>
@@ -45,8 +45,6 @@
             </div>
             <div class="selection-chip">已選 <b id="selectedNumber">—</b> 號</div>
           </div>
-          <label class="name-label" for="studentName">得獎學生姓名 <span>選填，方便語音播報</span></label>
-          <input id="studentName" class="name-input" type="text" maxlength="24" autocomplete="off" placeholder="請輸入姓名，例如：王小明">
           <div class="number-grid" id="numberGrid" aria-label="學生號碼 1 到 26"></div>
           <div class="draw-row">
             <div class="ticket-note"><span class="ticket-mini">▤</span><span><b>抽獎券</b><small>選好號碼後，按下抽獎券</small></span></div>
@@ -56,7 +54,7 @@
               <span class="button-arrow">➜</span>
             </button>
           </div>
-          <div class="control-footnote"><span>●</span> 每位同學只能抽獎一次，已抽號碼會自動鎖定。</div>
+          <div class="control-footnote"><span>●</span> 不用輸入姓名！選擇自己的號碼，抽出後系統會播報「幾號同學抽中幾號禮物」。每位同學只能抽一次。</div>
         </section>
       </section>
 
@@ -101,12 +99,12 @@
       <div class="celebration-crown">♛</div>
       <p class="eyebrow">CONGRATULATIONS</p>
       <h2>恭喜中獎！</h2>
-      <p class="celebration-name" id="celebrationName">幸運同學</p>
+      <p class="celebration-name" id="celebrationName">第 X 號同學</p>
       <div class="celebration-prize" id="celebrationPrize">獲得 1 號禮物</div>
       <button id="closeCelebration" type="button" class="celebration-close">太棒了！</button>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

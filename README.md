@@ -4,7 +4,7 @@
 
 ## 功能
 
-- 學生自行選擇 1～26 號，再按下「抽出我的禮物」抽獎券。
+- 學生自行選擇 1～26 號，再按下抽獎券；不需要輸入姓名。系統會語音播報「第 X 號同學抽中第 Y 號禮物」。
 - 每個學生號碼只能中獎一次；已抽號碼會鎖定。
 - 26 份禮物依指定數量隨機抽出：1、2、3、5 號各 4 份；4、6 號各 5 份。
 - 抽獎過程有「咖、咖」轉動音效；中獎後有音階慶祝音效、彩帶特效與中文語音播報。
@@ -13,9 +13,13 @@
 - 中獎紀錄及庫存會儲存在目前瀏覽器的 `localStorage`。
 - 桌機、平板、手機皆可使用。
 
+## 更新已經上線的 GitHub 網站
+
+若您已經建立 Repository，請下載本 ZIP、解壓縮，將裡面的 `index.html`、`app.js`、`style.css`、`README.md` 與 `assets/` 內容上傳到原本 Repository 的最外層，覆蓋同名檔案，再按 Commit changes。不要另外建立子資料夾或新 Repository。
+
 ## GitHub Pages 部署
 
-1. 解壓縮本專案，將 `index.html`、`style.css`、`app.js`、`assets/` 和 `README.md` 一起上傳到 GitHub Repository 根目錄。
+1. 解壓縮本專案，將 `index.html`、`style.css`、`app.js`、`assets/` 和 `README.md` 一起上傳到 GitHub Repository 根目錄。即使 `assets/` 意外漏傳，`app.js` 也內含六張獎品圖片備援，可避免獎品圖破圖。
 2. 到 Repository 的 **Settings → Pages**。
 3. 在 **Build and deployment** 選擇 **Deploy from a branch**。
 4. Branch 選 `main`，資料夾選 `/(root)`，按 **Save**。
